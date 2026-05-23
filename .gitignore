@@ -1,0 +1,119 @@
+# netpen-uw .gitignore
+# last updated: sometime around 3am when I found .env.production in the git history AGAIN
+# sigh
+
+# --- env files --- #
+# Lena if you commit another .env I will lose my mind
+.env
+.env.*
+!.env.example
+.env.local
+.env.production
+.env.staging
+.env.backup
+.env.bak
+.env.real
+.env.old
+.env.DONOTCOMMIT
+# yes that last one is real and yes it got committed anyway (see: commit a3f9c11)
+
+# secrets / keys / creds
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+config/secrets.yml
+config/credentials/
+credentials.json
+service_account.json
+gcloud_key.json
+underwriting_api_keys.json
+
+# --- python --- #
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+venv/
+.venv/
+env/
+ENV/
+.Python
+pip-log.txt
+# coverage stuff that nobody looks at anyway
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- node (the dashboard bits) --- #
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.next/
+out/
+dist/
+
+# --- IDE / editor garbage --- #
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+# jonatan has a habit of committing .DS_Store. jonatan.
+**/.DS_Store
+
+# --- actuarial model outputs --- #
+# these are big and change constantly and belong in S3, not git
+models/outputs/
+models/cache/
+*.pkl
+*.joblib
+*.h5
+*.parquet
+# TODO: set up proper DVC for this, been on the backlog since February
+data/raw/
+data/processed/
+mortality_tables/generated/
+
+# --- docker / infra --- #
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+# !!! never commit tfvars, the AWS creds live there, ask me how I know !!!
+docker-compose.override.yml
+
+# --- logs --- #
+logs/
+*.log
+*.log.*
+nohup.out
+
+# --- misc project-specific trash --- #
+# tide data snapshots — too big, see s3://netpen-uw-tidedata
+tide_snapshots/
+# salmon mortality event exports from the dashboard (CR-2291 made these auto-export to local disk, oops)
+exports/
+scratch/
+tmp/
+.scratch/
+*.tmp
+*.bak
+*.orig
+
+# Henrik's test scripts — not deleting them because he'll ask where they went
+# but also not committing them
+henrik_test_*.py
+test_henrik_*.py
